@@ -1,0 +1,49 @@
+import requests
+import tkinter as tk
+
+class LiveWeather:
+    def __init__(self,root):
+        self.root=root
+        self.root.title('Live Weather Report')
+        self.root.geometry('400x300')
+        self.root.configure(bg='#031927')
+
+        self.label=tk.Label(self.root,text="Search a city to see the weather",bg='#031927',fg='white',font=('Arial',13,'bold'))
+        self.label.pack(pady=20)
+
+        self.entry=tk.Entry(self.root,bd=1,width=30)
+        self.entry.pack(pady=20)
+
+        self.btn=tk.Button(self.root,text='Search',bg="#E0934B",fg='white',font=('Arial',12),
+                           width=9,command=self.get_weather)
+        self.btn.pack(pady=20)
+
+
+    def get_weather(self):
+        city=self.entry.get()
+        try:
+            url= f"https://wttr.in/{city}?format=%l:+%C+%t"
+            response=requests.get(url)
+            if response.status_code==200:
+                self.label.config(text=response.text)
+
+            else:
+                self.label.config(text="City not found! Please check city name")
+
+        except ValueError:
+            self.label.config(text='No internet connection. Check your Wi-Fi!')
+
+
+
+
+
+
+
+
+
+
+
+if __name__=='__main__':
+    window=tk.Tk()
+    app=LiveWeather(window)
+    window.mainloop()
